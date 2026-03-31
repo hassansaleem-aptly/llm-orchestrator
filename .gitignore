@@ -1,0 +1,84 @@
+# ──────────────────────────────────────────────
+#  LLM Orchestrator — .gitignore
+# ──────────────────────────────────────────────
+
+# Environment & secrets
+.env
+*.env.local
+*.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pyo
+.Python
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+*.xml
+coverage.xml
+.tox/
+nosetests.xml
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+.ruff_cache/
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# User data (models, chats, loras — never commit)
+user_data/models/
+user_data/loras/
+user_data/cache/
+user_data/image_outputs/
+user_data/training/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Logs
+*.log
+logs/
+
+# Gradio temp
+gradio_cached_examples/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Docker
+.docker/
+
+# Dist / packaging
+*.tar.gz
+*.zip
+MANIFEST

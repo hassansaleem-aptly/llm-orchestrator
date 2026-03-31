@@ -1,0 +1,27 @@
+# CODEOWNERS
+# Each line is a file pattern followed by one or more owners.
+# Owners are automatically requested for review on PRs that touch matching files.
+# Replace "hassansaleem-aptly" with your actual GitHub username.
+
+# Global fallback — all files
+* @hassansaleem-aptly
+
+# Core application logic
+app/core/         @hassansaleem-aptly
+app/services/     @hassansaleem-aptly
+
+# API layer
+app/api/          @hassansaleem-aptly
+app/schemas/      @hassansaleem-aptly
+
+# CI / CD and repo config
+.github/          @hassansaleem-aptly
+
+# Docker & deployment
+Dockerfile        @hassansaleem-aptly
+docker-compose*.yml @hassansaleem-aptly
+
+# Documentation
+README.md         @hassansaleem-aptly
+CONTRIBUTING.md   @hassansaleem-aptly
+docs/             @hassansaleem-aptly

@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  # ── CPU build ────────────────────────────────
+  llm-orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llm-orchestrator
+    restart: unless-stopped
+    ports:
+      - "${LLM_PORT:-5000}:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./user_data/models:/app/user_data/models:ro
+      - ./user_data/loras:/app/user_data/loras:ro
+      - ./user_data/presets:/app/user_data/presets
+      - ./user_data/characters:/app/user_data/characters
+      - ./user_data/cache:/app/user_data/cache
+      - ./user_data/logs:/app/user_data/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ── NVIDIA GPU build ──────────────────────────
+  llm-orchestrator-cuda:
+    profiles: ["cuda"]
+    build:
+      context: .
+      dockerfile: docker/nvidia/Dockerfile
+    container_name: llm-orchestrator-cuda
+    restart: unless-stopped
+    ports:
+      - "${LLM_PORT:-5000}:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./user_data/models:/app/user_data/models:ro
+      - ./user_data/loras:/app/user_data/loras:ro
+      - ./user_data/presets:/app/user_data/presets
+      - ./user_data/characters:/app/user_data/characters
+      - ./user_data/cache:/app/user_data/cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

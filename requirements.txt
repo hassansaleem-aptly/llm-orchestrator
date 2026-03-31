@@ -1,0 +1,36 @@
+# LLM Orchestrator — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Core server
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+sse-starlette>=1.8.2
+pydantic>=2.7.0
+pydantic-settings>=2.2.1
+
+# LLM backends (install the ones you need)
+# torch>=2.3.0           # Transformers / HF models
+# transformers>=4.40.0   # HuggingFace Transformers
+# accelerate>=0.30.0     # Multi-GPU / quantized loading
+# bitsandbytes>=0.43.0   # GGML quantization for HF
+# exllamav2>=0.2.0       # ExLlamav3 backend
+# llama-cpp-python>=0.2.70 # llama.cpp backend (GGUF)
+
+# Tokenization
+tiktoken>=0.7.0
+
+# Utilities
+pyyaml>=6.0.1
+numpy>=1.26.0
+rich>=13.7.0
+
+# Embeddings
+# sentence-transformers>=3.0.0
+
+# Optional: Cloudflare tunnel
+# flask-cloudflared>=0.0.12
+
+# Dev / test
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0
