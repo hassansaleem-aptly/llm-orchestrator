@@ -3,7 +3,7 @@
 #  For GPU builds see docker/nvidia/Dockerfile
 # ──────────────────────────────────────────────
 
-FROM python:3.11-slim AS base
+FROM python:3.14-slim AS base
 
 # System deps
 RUN apt-get update && apt-get install -y --no-install-recommends \
