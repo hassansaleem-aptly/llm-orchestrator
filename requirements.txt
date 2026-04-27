@@ -17,7 +17,7 @@ pydantic-settings>=2.2.1
 # llama-cpp-python>=0.2.70 # llama.cpp backend (GGUF)
 
 # Tokenization
-tiktoken>=0.7.0
+tiktoken>=0.12.0
 
 # Utilities
 pyyaml>=6.0.1
