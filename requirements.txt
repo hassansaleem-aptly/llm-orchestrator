@@ -2,11 +2,11 @@
 # Install with: pip install -r requirements.txt
 
 # Core server
-fastapi>=0.111.0
-uvicorn[standard]>=0.29.0
-sse-starlette>=1.8.2
-pydantic>=2.7.0
-pydantic-settings>=2.2.1
+fastapi>=0.136.1
+uvicorn[standard]>=0.46.0
+sse-starlette>=3.4.1
+pydantic>=2.13.3
+pydantic-settings>=2.14.0
 
 # LLM backends (install the ones you need)
 # torch>=2.3.0           # Transformers / HF models
